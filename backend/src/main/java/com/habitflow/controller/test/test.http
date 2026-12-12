@@ -1,0 +1,27 @@
+### Get all habits
+GET http://localhost:8080/api/habits
+
+### Create a habit
+POST http://localhost:8080/api/habits
+Content-Type: application/json
+
+{
+  "name": "Morning Exercise",
+  "description": "30 minutes workout",
+  "frequency": "DAILY",
+  "startDate": "2026-09-09",
+  "active": true
+}
+
+### Update habit
+PUT http://localhost:8080/api/habits/1
+Content-Type: application/json
+
+{
+  "name": "Evening Exercise",
+  "description": "45 minutes workout",
+  "frequency": "DAILY",
+  "startDate": "2026-09-09",
+  "active": true
+}
+

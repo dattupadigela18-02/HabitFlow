@@ -1,0 +1,327 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+/* Today's Habits */
+
+.today-habits {
+  margin-top: 35px;
+}
+
+.today-habits h2 {
+  margin-bottom: 20px;
+}
+
+.today-habits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.today-habit-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.today-habit-card h3 {
+  margin-bottom: 8px;
+}
+
+.today-habit-card p {
+  margin-bottom: 8px;
+}
+
+.today-habit-card span {
+  font-size: 14px;
+}
+
+.completed-status {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d !important;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #86efac;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+.pending-status {
+  display: inline-block;
+  background: #fee2e2;
+  color: #dc2626 !important;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #fca5a5;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Today's progress */
+
+.today-progress{
+  background: white;
+  padding: 22px;
+  margin-top: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.progress-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-header h2{
+  margin: 0;
+}
+
+.progress-header span{
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.progress-bar{
+  width: 100%;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-full{
+  height: 100%;
+  background: #4f46e5;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.habit-action{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+/* Dashboard Completion Button */
+
+.complete-button,
+.complete-button{
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.complete-button{
+  background: #4f46e5;
+  color: white;
+}
+
+.complete-button:hover{
+  background: #4338ca;
+}
+
+/* Dashboard habit card */
+
+.today-habit-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+}
+
+/* Prevent horizontal scrolling */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+
+/* Dashboard */
+
+.dashboard {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 20px;
+}
+
+/* Dashboard cards */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+
+/* Responsive dashboard */
+
+@media (max-width: 900px) {
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+
+  .today-habit-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+.completed-status * {
+  color: #15803d ! important;
+}
+
+.pending-status * {
+  color: #dc2626 ! important;
+}
+
+/* Dahboard habit completion status */
+
+.dashboard-completed{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dcfce7;
+  color: #15803d;
+
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* Completed habit button */
+
+.dashboard .completed-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: auto !important;
+  min-width: 150px !important;
+  height: 40px !important;
+
+  padding: 10px 16px !important;
+
+  background: #dcfce7 !important;
+  color: #15803d !important;
+
+  border: 1px solid #86efac !important;
+  border-radius: 8px !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  line-height: normal !important;
+  text-align: center !important;
+
+  cursor: pointer !important;
+  white-space: nowrap !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* Mark Complete button */
+
+.dashboard .complete-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: auto !important;
+  min-width: 130px !important;
+  height: 40px !important;
+
+  padding: 10px 16px !important;
+
+  background: #4f46e5 !important;
+  color: white !important;
+
+  border: none !important;
+  border-radius: 8px !important;
+
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  line-height: normal !important;
+  text-align: center !important;
+
+  cursor: pointer !important;
+  white-space: nowrap !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+.dashboard .complete-button:hover {
+  background: #4338ca !important;
+}
+
+
+.dashboard .completed-button:hover {
+  background: #bbf7d0 !important;
+}
