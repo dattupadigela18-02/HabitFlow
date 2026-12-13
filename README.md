@@ -36,25 +36,20 @@ The main objective is to provide a structured and interactive platform that enco
 
 ## Application Screenshots
 
-### 1. Dashboard
+### Dashboard
+![HabitFlow Dashboard](screenshots/Dashboard.png)
 
-![HabitFlow Dashboard](screenshots/dashboard.png)
+### My Habits
+![My Habits](screenshots/My-habits.png)
 
-### 2. My Habits
+### Habit Details
+![Habit Details](screenshots/Habit-details.png)
 
-![My Habits](screenshots/my-habits.png)
+### Analytics
+![Analytics](screenshots/Analytics.png)
 
-### 3. Habit Details
-
-![Habit Details](screenshots/habit-details.png)
-
-### 4. Analytics
-
-![HabitFlow Analytics](screenshots/analytics.png)
-
-### 5. Achievements
-
-![HabitFlow Achievements](screenshots/achievements.png)
+### Achievements
+![Achievements](screenshots/Achievements.png)
 
 ## Project Structure
 
@@ -76,11 +71,11 @@ HabitFlow-Project/
 |   |-- vite.config.js
 |
 |-- screenshots/
-|   |-- dashboard.png
-|   |-- my-habits.png
-|   |-- habit-details.png
-|   |-- analytics.png
-|   |-- achievements.png
+|   |-- Dashboard.png
+|   |-- My-habits.png
+|   |-- Habit-details.png
+|   |-- Analytics.png
+|   |-- Achievements.png
 |
 |-- .gitignore
 |-- README.md
