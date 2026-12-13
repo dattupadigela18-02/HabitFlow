@@ -1,226 +1,212 @@
-\# HabitFlow — Personal Habit \& Progress Platform
+# HabitFlow - Personal Habit & Progress Platform
 
+A full-stack web application designed to help users build consistent habits, monitor daily progress, track streaks, and analyze their personal growth through an interactive dashboard.
 
+## Project Overview
 
-HabitFlow is a full-stack web application designed to help users manage their habits, track daily completions, monitor streaks, and analyze their personal progress.
+HabitFlow is a personal habit tracking and progress management platform developed using Java, Spring Boot, React, and MySQL.
 
+The application allows users to create and manage habits, record daily completions, monitor current and longest streaks, and visualize their progress through analytics and achievement tracking.
 
+The main objective is to provide a structured and interactive platform that encourages consistency and helps users understand their habit-building journey.
 
-\## Features
+## Key Features
 
+- **Dashboard:** View habit statistics, completion progress, and streak information.
+- **Habit Management:** Create, view, update, and delete habits.
+- **Habit Completion Tracking:** Record daily habit completions.
+- **Streak Tracking:** Calculate current and longest habit streaks.
+- **Habit Details:** View individual habit information and completion history.
+- **Analytics:** Monitor progress through weekly and monthly statistics and charts.
+- **Achievements:** Track milestones and personal progress.
+- **REST API Integration:** Connect the React frontend with the Spring Boot backend.
 
+## Technologies Used
 
-\- Create, view, update, and delete habits
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML5, CSS3 |
+| Backend | Java 17, Spring Boot |
+| Database | MySQL |
+| ORM | Spring Data JPA, Hibernate |
+| API | REST APIs |
+| Build Tool | Maven |
+| Development Tools | IntelliJ IDEA, VS Code |
+| Version Control | Git and GitHub |
 
-\- Track daily habit completions
+## Application Screenshots
 
-\- View current and longest streaks
+### 1. Dashboard
 
-\- Monitor total completions and completion rates
+![HabitFlow Dashboard](screenshots/dashboard.png)
 
-\- Analyze weekly and monthly progress with charts
+### 2. My Habits
 
-\- View individual habit details and completion history
+![My Habits](screenshots/my-habits.png)
 
-\- Unlock achievement milestones
+### 3. Habit Details
 
-\- Validate habit completion dates and prevent duplicate daily completions
+![Habit Details](screenshots/habit-details.png)
 
+### 4. Analytics
 
+![HabitFlow Analytics](screenshots/analytics.png)
 
-\## Tech Stack
+### 5. Achievements
 
+![HabitFlow Achievements](screenshots/achievements.png)
 
-
-\### Frontend
-
-\- React
-
-\- JavaScript
-
-\- Vite
-
-\- React Router
-
-\- Recharts
-
-\- HTML and CSS
-
-
-
-\### Backend
-
-\- Java 17
-
-\- Spring Boot
-
-\- Spring Data JPA
-
-\- REST APIs
-
-\- Maven
-
-
-
-\### Database
-
-\- MySQL 8
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 HabitFlow-Project/
-
-├── backend/       # Spring Boot REST API
-
-├── frontend/      # React web application
-
-├── .gitignore
-
-└── README.md
-
+|
+|-- backend/
+|   |-- src/
+|   |   |-- main/
+|   |       |-- java/com/habitflow/
+|   |       |-- resources/
+|   |-- pom.xml
+|   |-- mvnw
+|
+|-- frontend/
+|   |-- src/
+|   |-- public/
+|   |-- package.json
+|   |-- vite.config.js
+|
+|-- screenshots/
+|   |-- dashboard.png
+|   |-- my-habits.png
+|   |-- habit-details.png
+|   |-- analytics.png
+|   |-- achievements.png
+|
+|-- .gitignore
+|-- README.md
 ```
 
+## Installation and Setup
 
+### Prerequisites
 
-\## Prerequisites
+- Java JDK 17
+- Node.js and npm
+- MySQL Server 8.0 or compatible
+- Maven
+- Git
 
+### 1. Clone the Repository
 
+```bash
+git clone https://github.com/dattupadigela18-02/HabitFlow.git
+cd HabitFlow
+```
 
-Install the following before running the project:
+### 2. Configure the Database
 
+Create a MySQL database:
 
+```sql
+CREATE DATABASE habitflow;
+```
 
-\- JDK 17
-
-\- Maven
-
-\- Node.js and npm
-
-\- MySQL Server 8
-
-\- Git
-
-
-
-\## Setup and Run
-
-
-
-\### 1. Configure MySQL
-
-
-
-Create a database named `habitflow` in MySQL.
-
-
-
-Configure the database connection in:
-
-
+Update the database configuration in:
 
 `backend/src/main/resources/application.properties`
 
+Configure the MySQL connection:
 
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/habitflow
+spring.datasource.username=root
+spring.datasource.password=${DB_PASSWORD}
 
-Set your own MySQL username and password. Do not commit real credentials to GitHub.
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 
-
-
-\### 2. Start the Backend
-
-
-
-Open a terminal and run:
-
-
-
-```bash
-
-cd backend
-
-mvn spring-boot:run
-
+server.port=8080
 ```
 
+Set your actual MySQL password as an environment variable.
 
+**Windows PowerShell:**
 
-The backend runs on:
+```powershell
+$env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
+```
 
+Never commit your actual database password to GitHub.
 
+### 3. Run the Backend
+
+Open a terminal:
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Backend runs at:
 
 `http://localhost:8080`
 
+### 4. Run the Frontend
 
-
-\### 3. Start the Frontend
-
-
-
-Open a separate terminal and run:
-
-
+Open another terminal:
 
 ```bash
-
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
 
-
-
-Open the local URL printed by Vite, usually:
-
-
+Frontend runs at:
 
 `http://localhost:5173`
 
+## API Overview
 
+The backend exposes REST endpoints for habit and completion management.
 
-\## API Endpoints
+| Endpoint | Purpose |
+|---|---|
+| GET `/api/habits` | Retrieve all habits |
+| POST `/api/habits` | Create a habit |
+| GET `/api/habits/{id}` | Retrieve a habit by ID |
+| PUT `/api/habits/{id}` | Update a habit |
+| DELETE `/api/habits/{id}` | Delete a habit |
+| `/api/completions` | Habit completion management |
 
+## Learning Outcomes
 
+Through this project, I gained practical experience in:
 
-The backend exposes REST endpoints for habit management and completion tracking.
+- Developing RESTful backend applications using Spring Boot.
+- Integrating React with a Java backend.
+- Designing and managing relational databases using MySQL.
+- Implementing CRUD operations using Spring Data JPA.
+- Connecting frontend components with backend APIs.
+- Managing application versions using Git and GitHub.
+- Building interactive dashboards and progress analytics.
 
+## Future Enhancements
 
+- User registration and authentication.
+- JWT-based application security.
+- Personalized user dashboards.
+- Notifications and reminders.
+- Advanced habit analytics and reporting.
 
-\- `/api/habits` — Habit management
+## Developer
 
-\- `/api/completions` — Habit completion tracking
+**Dattu Padigela**
 
+B.Tech - Electronics and Communication Engineering
 
+GitHub: [@dattupadigela18-02](https://github.com/dattupadigela18-02)
 
-Additional endpoints support streaks, analytics, completion history, and achievement statistics.
+---
 
-
-
-\## Future Improvements
-
-
-
-\- User authentication and personal accounts
-
-\- Cloud deployment
-
-\- Enhanced accessibility and mobile experience
-
-\- Automated backend and frontend tests
-
-
-
-\## Author
-
-
-
-Developed as a full-stack learning project using Java, Spring Boot, React, and MySQL.
-
+If you find this project interesting, feel free to explore the repository!
